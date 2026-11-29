@@ -545,15 +545,17 @@ class ProviderFailureContractTests(unittest.TestCase):
             # PR #92 shipped a receipt line that disagreed with its scoreboard, and 29 straight
             # daily commits carried a dated copy whose counts disagreed with latest.json.
             readme = (root / "README.md").read_text(encoding="utf-8")
-            block = readme.split(subject.START)[1].split(subject.END)[0]
+            rebuild = re.sub(
+                r"Steward score\. \*\*\d+ of \d+ checks green\*\*, \d+ red, \d+ not measured\. Measured `\d{4}-\d{2}-\d{2}`\.",
+                "",
+                readme,
+                count=1,
+            )  # HEAD's receipt line predates this branch's renderer; drop it so the tree
+               # contains no snapshot at all and the check's FAIL path is exercised
+            block = rebuild.split(subject.START)[1].split(subject.END)[0]
             if "`scoreboard snapshot v1:" not in block:
-                # The committed README predates the snapshot line; stage the rebuild so the
-                # check has something to verify instead of skipping it.
-                readme = readme.replace(
-                    "Steward score.", "Steward score (unstaged).", 1
-                )
                 failures = dict(
-                    steward_check.run_checks(staging, readme, ["receipts_match_summary"])
+                    steward_check.run_checks(staging, rebuild, ["receipts_match_summary"])
                 )
                 self.assertIn("receipts_match_summary", failures)
                 return

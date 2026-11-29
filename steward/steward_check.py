@@ -47,7 +47,7 @@ RECEIPT_LINE = re.compile(
     r"Steward score\. \*\*(\d+) of (\d+) checks green\*\*, (\d+) red, (\d+) not measured\."
 )
 MEASUREMENT_STAMP = re.compile(r"manual llm adjudication #(\d{4}-\d{2}-\d{2})")
-SNAPSHOT = re.compile(r"`scoreboard snapshot v1: (\{.*\})`", re.MULTILINE)
+SNAPSHOT = re.compile(r"`scoreboard snapshot v1: (\{[^\r\n]*\})`")
 BLOCKED_BY = re.compile(r"blocked_by [^]|]+")
 MANUAL_TAIL = "[llm_manual sha256:"
 
