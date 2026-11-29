@@ -26,6 +26,14 @@ jobs:
               r'(?:mcp\[cli\]\s*<\s*2|\bmcp\s*(?:>=?[^,\s"\']+\s*,\s*)?<\s*2\b|@modelcontextprotocol/sdk["\']?\s*[:@]\s*["\']?[\^~]?1\.)',
               re.IGNORECASE,
           )
+          # Quoted pins in audit prose are findings about *other* repositories, not
+          # dependencies this repo installs: the SeniorArchitect portfolio quotes a
+          # legacy `mcp>=1.x` range as evidence while this repo holds no v1 pin at
+          # all. The generated 149-repo directory re-states that quote in six
+          # places, so it is exempt the way this workflow file already is.
+          # (steward run-30, issue #90; the alternative -- rewriting sealed audit
+          # text to satisfy a scanner -- loses information.)
+          audit_prefixes = ("docs/senior-architect/",)
           bad_pins = []
           for p in sorted(root.rglob("*")):
               if not p.is_file():
@@ -35,6 +43,8 @@ jobs:
               if p.suffix not in {".py", ".md", ".toml", ".json", ".yml", ".yaml", ".txt"}:
                   continue
               if p.as_posix() == ".github/workflows/rig-lattice.yml":
+                  continue
+              if p.as_posix().startswith(audit_prefixes):
                   continue
               txt = p.read_text("utf-8", "ignore")
               if v1_re.search(txt):

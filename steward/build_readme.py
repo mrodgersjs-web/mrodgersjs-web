@@ -16,6 +16,22 @@ from urllib.parse import urlparse
 
 Gh = Callable[[tuple[str, ...]], object]
 
+
+def _run_gh(argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+    """One seam for the CLI call, so a test can substitute a provider failure."""
+    return subprocess.run(
+        argv,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
+def _returned_failed(exc: subprocess.CalledProcessError) -> bool:
+    """True when the process really exited nonzero, rather than raising from inside."""
+    return isinstance(exc.returncode, int) and exc.returncode != 0
+
 START = "<!-- recent_receipts starts -->"
 END = "<!-- recent_receipts ends -->"
 _PIN_COUNT = 6
@@ -153,7 +169,19 @@ def _parse_scoreboard(raw: object) -> dict[str, object]:
     if not isinstance(raw.get("criteria"), list):
         raise BuildError("scoreboard criteria must be a list")
 
-    return {"date": measured, **counts}
+    digest = raw.get("criteria_sha256")
+    if digest is not None and not re.fullmatch(r"[0-9a-f]{64}", str(digest)):
+        raise BuildError("scoreboard criteria_sha256 must be a hex digest")
+    generated = raw.get("generated_at")
+    if generated is not None:
+        _timestamp_date(generated, "scoreboard generated_at")
+
+    snapshot = {"date": measured, **counts}
+    if digest is not None:
+        snapshot["criteria_sha256"] = str(digest)
+    if generated is not None:
+        snapshot["generated_at"] = str(generated)
+    return snapshot
 
 
 def load_scoreboard(path: Path) -> dict[str, object] | None:
@@ -177,19 +205,22 @@ def gh_json(args: tuple[str, ...]) -> object:
     context = f"{repo}: {operation}"
 
     try:
-        completed = subprocess.run(
-            ("gh", *args),
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
+        completed = _run_gh(("gh", *args))
     except FileNotFoundError as exc:
         raise BuildError(f"{context}: gh executable not found") from exc
     except subprocess.TimeoutExpired as exc:
         raise BuildError(f"{context}: GitHub query timed out") from exc
     except subprocess.CalledProcessError as exc:
-        raise BuildError(f"{context}: GitHub query failed") from exc
+        if not _returned_failed(exc):
+            raise BuildError(f"{context}: GitHub query could not run") from exc
+        # The reason lives on stderr ("HTTP 403 ... rate limit", "unknown flag"). It was
+        # dropped here, so five provider faults surfaced as the bare message "GitHub query
+        # failed" (run-30) and an expired quota was indistinguishable from a bad flag. First
+        # line, capped, no body: gh echoes request IDs there, never credentials.
+        detail = " ".join(str(exc.stderr or "").split())[:400]
+        raise BuildError(
+            f"{context}: GitHub query failed" + (f" — {detail}" if detail else "")
+        ) from exc
     except (OSError, UnicodeError) as exc:
         raise BuildError(f"{context}: GitHub query could not run") from exc
 
@@ -333,6 +364,31 @@ def _escape_markdown_text(value: str) -> str:
     return escaped
 
 
+def _snapshot_payload(scoreboard: Mapping[str, object]) -> dict[str, object]:
+    """The minimal scoreboard record the receipt block embeds as its own truth source.
+
+    The receipt line is rendered from latest.json at build time; a reader of the commit cannot
+    otherwise tell which scoreboard the block was generated from. The snapshot removes that
+    ambiguity, and steward_check receipts_match_summary verifies line against snapshot, snapshot
+    against latest.json, and the dated copy against latest.json — three cross-checks in one file.
+    """
+    payload: dict[str, object] = {
+        "date": _calendar_date(scoreboard.get("date"), "scoreboard date"),
+        "total": scoreboard.get("total"),
+        "green": scoreboard.get("green"),
+        "red": scoreboard.get("red"),
+        "null": scoreboard.get("null"),
+    }
+    for name in ("total", "green", "red", "null"):
+        if type(payload[name]) is not int:
+            raise BuildError(f"scoreboard {name} must be an integer")
+    for name in ("criteria_sha256", "generated_at"):
+        value = scoreboard.get(name)
+        if value is not None:
+            payload[name] = str(value)
+    return payload
+
+
 def _normalized_scoreboard(
     scoreboard: Mapping[str, object],
 ) -> tuple[str, int, int, int, int]:
@@ -398,7 +454,8 @@ def render_recent_receipts(
         measured, green, total, red, null = _normalized_scoreboard(scoreboard)
         score_line = (
             f"Steward score. **{green} of {total} checks green**, "
-            f"{red} red, {null} not measured. Measured `{measured}`."
+            f"{red} red, {null} not measured. Measured `{measured}`.\n"
+            f"`scoreboard snapshot v1: {json.dumps(_snapshot_payload(scoreboard))}`"
         )
     else:
         raise BuildError("scoreboard must be an object or null")

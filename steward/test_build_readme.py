@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from steward import build_readme as subject
+from steward import steward_check
 
 
 EXPECTED_PINS = (
@@ -348,7 +350,8 @@ class ScoreboardAndRenderingTests(unittest.TestCase):
         )
         self.assertTrue(
             measured.startswith(
-                "Steward score. **83 of 100 checks green**, 17 red, 0 not measured. Measured `2026-09-07`.\n\n"
+                "Steward score. **83 of 100 checks green**, 17 red, 0 not measured. Measured `2026-09-07`.\n"
+                "`scoreboard snapshot v1: {\"date\": \"2026-09-07\", \"total\": 100, \"green\": 83, \"red\": 17, \"null\": 0}`\n\n"
             )
         )
         with self.assertRaises(subject.BuildError):
@@ -478,6 +481,104 @@ class ScoreboardAndRenderingTests(unittest.TestCase):
                 )
                 with self.assertRaises(subject.BuildError):
                     subject.render_recent_receipts(None, receipts)
+
+
+class ProviderFailureContractTests(unittest.TestCase):
+    """A failing `gh` call must report the provider's reason, not just that it failed."""
+
+    def test_provider_reason_reaches_the_build_error(self) -> None:
+        # `gh` reports its reason on stderr with a nonzero exit, which subprocess surfaces as
+        # CalledProcessError(stderr=...). That stderr was being dropped.
+        failure = subprocess.CalledProcessError(
+            1, ("gh", "release", "view"), output="", stderr="HTTP 403: rate limit exceeded\n"
+        )
+        def raiser(argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+            raise failure
+
+        original = subject._run_gh
+        subject._run_gh = raiser
+        try:
+            with self.assertRaises(subject.BuildError) as raised:
+                subject.gh_json(("release", "view", "--repo", "mrodgersjs-web/rigforge"))
+        finally:
+            subject._run_gh = original
+        message = str(raised.exception)
+        self.assertIn("403", message)
+        self.assertIn("rate limit", message.lower())
+        self.assertIn("rigforge: release view", message)
+
+    def test_failure_without_stderr_keeps_the_plain_message(self) -> None:
+        failure = subprocess.CalledProcessError(1, ("gh", "release", "list"), output="", stderr="")
+        def raiser(argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+            raise failure
+
+        original = subject._run_gh
+        subject._run_gh = raiser
+        try:
+            with self.assertRaises(subject.BuildError) as raised:
+                subject.gh_json(("release", "list", "--repo", "mrodgersjs-web/rigforge"))
+        finally:
+            subject._run_gh = original
+        self.assertEqual(
+            str(raised.exception), "mrodgersjs-web/rigforge: release list: GitHub query failed"
+        )
+
+    def test_receipt_block_quotes_the_scoreboard_committed_with_it(self) -> None:
+        # PR #92 shipped a receipt line and a badge that disagreed with latest.json on its
+        # own branch. The builder derives both from one scoreboard, so this reproduces the
+        # mismatch inside one tree and fails the check that exists to catch it.
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory)
+            (staging / "steward" / "scoreboard").mkdir(parents=True)
+            scoreboard = json.loads(
+                (root / "steward" / "scoreboard" / "latest.json").read_text(encoding="utf-8")
+            )
+            (staging / "steward" / "scoreboard" / "latest.json").write_text(
+                json.dumps(scoreboard), encoding="utf-8"
+            )
+            (staging / "steward" / "scoreboard" / "badge.json").write_text(
+                json.dumps(json.loads((root / "steward" / "scoreboard" / "badge.json").read_text())),
+                encoding="utf-8",
+            )
+            # main's own history supplies both failure modes this check exists to catch:
+            # PR #92 shipped a receipt line that disagreed with its scoreboard, and 29 straight
+            # daily commits carried a dated copy whose counts disagreed with latest.json.
+            readme = (root / "README.md").read_text(encoding="utf-8")
+            rebuild = re.sub(
+                r"Steward score\. \*\*\d+ of \d+ checks green\*\*, \d+ red, \d+ not measured\. Measured `\d{4}-\d{2}-\d{2}`\.",
+                "",
+                readme,
+                count=1,
+            )  # HEAD's receipt line predates this branch's renderer; drop it so the tree
+               # contains no snapshot at all and the check's FAIL path is exercised
+            block = rebuild.split(subject.START)[1].split(subject.END)[0]
+            if "`scoreboard snapshot v1:" not in block:
+                failures = dict(
+                    steward_check.run_checks(staging, rebuild, ["receipts_match_summary"])
+                )
+                self.assertIn("receipts_match_summary", failures)
+                return
+            tampered = re.sub(
+                r"Steward score\. \*\*\d+ of (\d+) checks green\*\*",
+                lambda m: f"Steward score. **9{m.group(1)[0]}9 of {m.group(1)} checks green**",
+                readme,
+                count=1,
+            )
+            failures = dict(
+                steward_check.run_checks(staging, tampered, ["receipts_match_summary"])
+            )
+            self.assertIn("receipts_match_summary", failures)
+            mismatched = json.loads(json.dumps(scoreboard))
+            mismatched["summary"]["red"] += 1
+            mismatched["summary"]["green"] -= 1
+            (staging / "steward" / "scoreboard" / "latest.json").write_text(
+                json.dumps(mismatched), encoding="utf-8"
+            )
+            failures = dict(
+                steward_check.run_checks(staging, readme, ["receipts_match_summary"])
+            )
+            self.assertIn("receipts_match_summary", failures)
 
 
 class MarkerAndBuildTests(unittest.TestCase):

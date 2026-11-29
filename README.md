@@ -48,10 +48,10 @@ git clone https://github.com/mrodgersjs-web/mrodgersjs-web.git && (cd mrodgersjs
 
 | | Public | With CI | Licensed |
 |---|---|---|---|
-| Public surface on GitHub (`mrodgersjs-web`) | **456 public repos** (36 original + 420 forks) | **33 of 36** original systems | **34 of 36** original MIT |
+| Public surface on GitHub (`mrodgersjs-web`) | **506 public repos** (36 original + 470 forks) | **33 of 36** original systems | **34 of 36** original MIT |
 | The owned fleet behind them | **366 repos owned** (local + GitHub census) | Actions on every release surface | licensed at ship |
 
-Languages on this profile: **Python (6+ years daily production)**, **TypeScript / JavaScript**, **SQL**, **Rust (including WASM)**, **C++17**, **Dart / Flutter**, **Bash / Shell**, and **YAML**. The GitHub account holds **456 public repos** (36 original systems plus 420 research/upstream forks) and **118 private** originals (574 total on GitHub); the local + GitHub census counts **366 owned codebases** (census script and method at [`steward/fleet.json`](steward/fleet.json)) plus 441 vendored research clones. Where each capability lives in the estate: [skills-to-project matrix](https://github.com/mrodgersjs-web/fde-portfolio/blob/main/SKILLS-MATRIX.md). **3 public MCP servers** ship inside these systems, alongside **3 patent families in preparation** ([patents](https://github.com/mrodgersjs-web/patents): `RIG-DE-001`, `RIG-LAT-002`, `RIG-PHR-003`). Nothing here is a demo directory.
+Languages on this profile: **Python (6+ years daily production)**, **TypeScript / JavaScript**, **SQL**, **Rust (including WASM)**, **C++17**, **Dart / Flutter**, **Bash / Shell**, and **YAML**. The GitHub account holds **506 public repos** (36 original systems plus 470 research/upstream forks) and **118 private** originals (624 total on GitHub); the local + GitHub census counts **366 owned codebases** (census script and method at [`steward/fleet.json`](steward/fleet.json)) plus 441 vendored research clones. Where each capability lives in the estate: [skills-to-project matrix](https://github.com/mrodgersjs-web/fde-portfolio/blob/main/SKILLS-MATRIX.md). **3 public MCP servers** ship inside these systems, alongside **3 patent families in preparation** ([patents](https://github.com/mrodgersjs-web/patents): `RIG-DE-001`, `RIG-LAT-002`, `RIG-PHR-003`). Nothing here is a demo directory.
 
 ## The fleet behind the profile
 
@@ -196,7 +196,8 @@ Cross-checked against the requirement language in 108 live Head-of-AI, VP-AI, Fo
 ## Recent receipts
 
 <!-- recent_receipts starts -->
-Steward score. **63 of 100 checks green**, 32 red, 5 not measured. Measured `2026-11-29`.
+Steward score. **65 of 100 checks green**, 35 red, 0 not measured. Measured `2026-11-29`.
+`scoreboard snapshot v1: {"date": "2026-11-29", "total": 100, "green": 65, "red": 35, "null": 0, "criteria_sha256": "9a4f63f2a1e693f604cb00db9e8ad09ab3f06a031ec89303f005fab007e6e997", "generated_at": "2026-11-29T21:44:22Z"}`
 
 | Pinned system | Latest release | Latest smoke run |
 | --- | --- | --- |
