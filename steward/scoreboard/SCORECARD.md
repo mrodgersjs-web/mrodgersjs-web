@@ -1,6 +1,6 @@
 # Repo scorecard
 
-Measured `2026-12-04T20:21:16Z` by `steward/repo_scorecard.py`. Each dimension is scored 0 to 1; `n/a` means it could not be measured this run (skipped CI runs count as n/a, not pass or fail). Raw evidence is in `repos.json`.
+Measured `2026-12-05T19:53:52Z` by `steward/repo_scorecard.py`. Each dimension is scored 0 to 1; `n/a` means it could not be measured this run (skipped CI runs count as n/a, not pass or fail). Raw evidence is in `repos.json`.
 
 | Repo | Status | Overall | CI | Tests | Code vs docs | Entrypoint | LICENSE + SECURITY | Release | Demo image | Topics + description | Freshness | Old issues |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,11 +11,11 @@ Measured `2026-12-04T20:21:16Z` by `steward/repo_scorecard.py`. Each dimension i
 | [communications-studio](https://github.com/mrodgersjs-web/communications-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 |
 | [deviatrix-genesis](https://github.com/mrodgersjs-web/deviatrix-genesis) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 |
 | [strategy-studio](https://github.com/mrodgersjs-web/strategy-studio) | LIVE | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| [app-factory-studio](https://github.com/mrodgersjs-web/app-factory-studio) | LIVE | 0.91 | 1.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.76 | 1.00 |
+| [app-factory-studio](https://github.com/mrodgersjs-web/app-factory-studio) | LIVE | 0.91 | 1.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.75 | 1.00 |
 | [agency-studio](https://github.com/mrodgersjs-web/agency-studio) | LIVE | 0.94 | 1.00 | 1.00 | 0.92 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 1.00 | 1.00 |
 | [rig-agent-directory](https://github.com/mrodgersjs-web/rig-agent-directory) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 |
 | [rigforge](https://github.com/mrodgersjs-web/rigforge) | LIVE | 0.90 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| [proof-gate-action](https://github.com/mrodgersjs-web/proof-gate-action) | LIVE | 0.84 | 1.00 | 0.60 | 0.60 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.72 | 1.00 |
+| [proof-gate-action](https://github.com/mrodgersjs-web/proof-gate-action) | LIVE | 0.84 | 1.00 | 0.60 | 0.60 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.71 | 1.00 |
 | [doctrine](https://github.com/mrodgersjs-web/doctrine) | LIVE | 0.89 | 1.00 | 1.00 | 0.39 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 1.00 | 1.00 |
 | [fde-portfolio](https://github.com/mrodgersjs-web/fde-portfolio) | LIVE | 0.83 | 1.00 | 0.80 | 0.51 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 |
 
@@ -36,4 +36,4 @@ Measured `2026-12-04T20:21:16Z` by `steward/repo_scorecard.py`. Each dimension i
 - **doctrine** (Code vs docs, 0.39): Build the working code the README describes: 545 code lines vs 2022 markdown lines today.
 - **fde-portfolio** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
 
-API calls this run: 56 (token); quota left: 2690.
+API calls this run: 56 (token); quota left: 2607.
