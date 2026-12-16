@@ -1,17 +1,17 @@
 # Repo scorecard
 
-Measured `2026-12-16T05:38:22Z` by `steward/repo_scorecard.py`. Each dimension is scored 0 to 1; `n/a` means it could not be measured this run (skipped CI runs count as n/a, not pass or fail). Raw evidence is in `repos.json`.
+Measured `2026-12-16T20:49:59Z` by `steward/repo_scorecard.py`. Each dimension is scored 0 to 1; `n/a` means it could not be measured this run (skipped CI runs count as n/a, not pass or fail). Raw evidence is in `repos.json`.
 
 | Repo | Status | Overall | CI | Tests | Code vs docs | Entrypoint | LICENSE + SECURITY | Release | Demo image | Topics + description | Freshness | Old issues |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [proof-studio](https://github.com/mrodgersjs-web/proof-studio) | LIVE | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.97 | 1.00 |
 | [mesh-studio](https://github.com/mrodgersjs-web/mesh-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
 | [jake-studio](https://github.com/mrodgersjs-web/jake-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
-| [design-studio](https://github.com/mrodgersjs-web/design-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.99 | 1.00 |
+| [design-studio](https://github.com/mrodgersjs-web/design-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
 | [communications-studio](https://github.com/mrodgersjs-web/communications-studio) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
 | [deviatrix-genesis](https://github.com/mrodgersjs-web/deviatrix-genesis) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
-| [strategy-studio](https://github.com/mrodgersjs-web/strategy-studio) | LIVE | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.93 | 1.00 |
-| [app-factory-studio](https://github.com/mrodgersjs-web/app-factory-studio) | LIVE | 0.89 | 1.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.62 | 1.00 |
+| [strategy-studio](https://github.com/mrodgersjs-web/strategy-studio) | LIVE | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.92 | 1.00 |
+| [app-factory-studio](https://github.com/mrodgersjs-web/app-factory-studio) | LIVE | 0.89 | 1.00 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.60 | 1.00 |
 | [agency-studio](https://github.com/mrodgersjs-web/agency-studio) | LIVE | 0.94 | 1.00 | 1.00 | 0.92 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 | 0.97 | 1.00 |
 | [rig-agent-directory](https://github.com/mrodgersjs-web/rig-agent-directory) | LIVE | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 0.97 | 1.00 |
 | [rigforge](https://github.com/mrodgersjs-web/rigforge) | LIVE | 0.90 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.97 | 1.00 |
@@ -27,7 +27,7 @@ Measured `2026-12-16T05:38:22Z` by `steward/repo_scorecard.py`. Each dimension i
 - **design-studio** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
 - **communications-studio** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
 - **deviatrix-genesis** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
-- **strategy-studio** (Freshness, 0.93): Last push was 19 days ago; ship one small verified change.
+- **strategy-studio** (Freshness, 0.92): Last push was 20 days ago; ship one small verified change.
 - **app-factory-studio** (Demo image, 0.50): Replace the static README image with a short GIF of the tool running.
 - **agency-studio** (Demo image, 0.50): Replace the static README image with a short GIF of the tool running.
 - **rig-agent-directory** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
@@ -36,4 +36,4 @@ Measured `2026-12-16T05:38:22Z` by `steward/repo_scorecard.py`. Each dimension i
 - **doctrine** (Code vs docs, 0.39): Build the working code the README describes: 545 code lines vs 2022 markdown lines today.
 - **fde-portfolio** (Demo image, 0.00): Add a short GIF of the tool running near the top of the README.
 
-API calls this run: 56 (token); quota left: 2193.
+API calls this run: 56 (token); quota left: 2190.
