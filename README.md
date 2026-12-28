@@ -196,7 +196,7 @@ Cross-checked against the requirement language in 108 live Head-of-AI, VP-AI, Fo
 ## Recent receipts
 
 <!-- recent_receipts starts -->
-Steward score. **55 of 100 checks green**, 40 red, 5 not measured. Measured `2026-12-27`.
+Steward score. **56 of 100 checks green**, 39 red, 5 not measured. Measured `2026-12-28`.
 
 | Pinned system | Latest release | Latest smoke run |
 | --- | --- | --- |
