@@ -1,28 +1,32 @@
+[![Mike Rodgers, Forward Deployed Engineer. Follow an order in 3D with Sentinel.](assets/mike.gif)](https://mrodgersjs-web.github.io/rigforge/Mike.html)
+
+# Mike Rodgers · Forward Deployed Engineer
+
+I build AI systems with the people who have to run them. My last test before a handoff is simple. Can the team catch a bad decision without me?
+
+**Twelve chairs ordered. Ten shipped. What goes on the invoice?**
+
+**[Follow the order in 3D →](https://mrodgersjs-web.github.io/rigforge/Mike.html)** · [Try RigForge](https://github.com/mrodgersjs-web/rigforge) · [Track record](#track-record) · [Contact](#lets-talk)
+
+## Meet the RIG Ultra bots
+
 <p align="center">
-  <img src="assets/profile-banner-v2.jpg" alt="Mike Rodgers, Head of AI" width="100%" />
+<a href="https://mrodgersjs-web.github.io/rigforge/Mike.html#ada"><img src="assets/bot-ada.png" width="32%" alt="Ada Chen · Find the packing slip" /></a>
+<a href="https://mrodgersjs-web.github.io/rigforge/Mike.html#forge"><img src="assets/bot-forge.png" width="32%" alt="Forge Callahan · Handle the back order" /></a>
+<a href="https://mrodgersjs-web.github.io/rigforge/Mike.html#qa"><img src="assets/bot-qa.png" width="32%" alt="Sentinel Ward · Test both invoices" /></a>
 </p>
 
-<div align="center">
-  <h1>Mike Rodgers</h1>
-  <p><strong>I turn AI pilots into production systems you can defend in a board meeting.</strong></p>
-</div>
+## A test you can take back to work
+
+If ten chairs shipped, billing twelve should stop. Now change the packing slip to twelve. If the invoice still stops, your system may have memorized the example instead of learning the rule. [Try the two cases](https://mrodgersjs-web.github.io/rigforge/Mike.html#test).
+
+**Would you ship it?** · [01 — The build that passed the wrong check →](https://github.com/mrodgersjs-web/rigforge#would-you-ship-it)
 
 <p align="center">
   Head of AI · Forward-Deployed AI Engineering · Denver · <a href="mailto:mrodgersjs@gmail.com">mrodgersjs@gmail.com</a> · <a href="https://www.linkedin.com/in/mike-rodgers-ai/">LinkedIn</a> · <a href="https://rodgersintelligence.com/">rodgersintelligence.com</a>
 </p>
 
 <p align="center"><strong>Forward Deployed Engineer · Enterprise AI Solutions Architect · Deployment Strategist</strong><br />7 years building AI/ML systems (since 2019) and 15+ years delivering enterprise technology into regulated healthcare, financial services, and industrial environments (20+ years in live operations from a Caterpillar fabrication line to five hospital systems, a $6B health-tech business unit, and 8 client AI deployments). Seeking a full-time IC/Lead Forward Deployed Engineer or Enterprise AI Solutions Architect role (US remote, hybrid, or onsite; 25–50% travel).</p>
-
-<p align="center"><code>Python · TypeScript · Rust · C++17 · SQL · Dart/Flutter · LangChain · LangGraph · CrewAI · Dify.ai · n8n · MCP · PostgreSQL/pgvector · Docker/Kubernetes</code></p>
-
-<div align="center">
-
-[![public repositories](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2Fmrodgersjs-web&query=%24.public_repos&label=public%20repositories&logo=github&color=64748b)](https://github.com/mrodgersjs-web?tab=repositories)
-[![CI covered](https://img.shields.io/badge/CI%20on%20original%20systems-33%20of%2036-64748b)](https://github.com/mrodgersjs-web?tab=repositories)
-[![steward score](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmrodgersjs-web%2Fmrodgersjs-web%2Fmain%2Fsteward%2Fscoreboard%2Fbadge.json)](https://github.com/mrodgersjs-web/mrodgersjs-web/tree/main/steward/scoreboard)
-[![rigforge smoke](https://img.shields.io/github/actions/workflow/status/mrodgersjs-web/rigforge/smoke.yml?label=rigforge%20smoke&logo=github-actions&branch=main)](https://github.com/mrodgersjs-web/rigforge/actions/workflows/smoke.yml)
-
-</div>
 
 ## Track record
 
@@ -52,6 +56,9 @@ git clone https://github.com/mrodgersjs-web/mrodgersjs-web.git && (cd mrodgersjs
 | The owned fleet behind them | **366 repos owned** (local + GitHub census) | Actions on every release surface | licensed at ship |
 
 Languages on this profile: **Python (6+ years daily production)**, **TypeScript / JavaScript**, **SQL**, **Rust (including WASM)**, **C++17**, **Dart / Flutter**, **Bash / Shell**, and **YAML**. The GitHub account holds **456 public repos** (36 original systems plus 420 research/upstream forks) and **118 private** originals (574 total on GitHub); the local + GitHub census counts **366 owned codebases** (census script and method at [`steward/fleet.json`](steward/fleet.json)) plus 441 vendored research clones. Where each capability lives in the estate: [skills-to-project matrix](https://github.com/mrodgersjs-web/fde-portfolio/blob/main/SKILLS-MATRIX.md). **3 public MCP servers** ship inside these systems, alongside **3 patent families in preparation** ([patents](https://github.com/mrodgersjs-web/patents): `RIG-DE-001`, `RIG-LAT-002`, `RIG-PHR-003`). Nothing here is a demo directory.
+
+<details>
+<summary>Infrastructure and architecture</summary>
 
 ## The fleet behind the profile
 
@@ -94,6 +101,8 @@ Every build below carries dated verification telemetry and states its scope hone
 
 I set architecture, priorities, and acceptance criteria; AI coding agents help implement and verify. Internal RIG systems are separate from the 8 client deployments above. [Technical case studies and their evidence limits →](docs/fleet-case-studies.md) · [Capabilities by role →](docs/career-capabilities.md) · [The public field record, with per-case not-proven lines →](https://github.com/mrodgersjs-web/fde-portfolio/blob/main/CASE-STUDIES.md)
 
+</details>
+
 ## Pinned systems
 
 | System | What it demonstrates | Verify |
@@ -111,6 +120,9 @@ Also live, also verifiable, not pinned (six pins is the cap): [mesh-studio](http
 ![rigforge demo: a forged "BUILD COMPLETE" claim caught by the signature check](https://raw.githubusercontent.com/mrodgersjs-web/rigforge/main/docs/rigforge-demo.gif)
 
 <sub>rigforge in action: an agent reports "BUILD COMPLETE", the signature check rejects the forged packet. Reproduce it with the command above.</sub>
+
+<details>
+<summary>Repository diagrams and demos</summary>
 
 ### Codebase Floorplans — how every pinned repo works
 
@@ -141,6 +153,11 @@ Interactive architecture maps generated with Floorplan (100% file and route cove
 | [fde-portfolio](https://github.com/mrodgersjs-web/fde-portfolio) (8 Client Deployments) | [rig-os-agency](https://github.com/mrodgersjs-web/rig-os-agency) (Next.js 16 · 56 Routes) |
 |---|---|
 | ![fde-portfolio animated demo](assets/demos/fde-portfolio-demo.gif) | ![rig-os-agency animated demo](assets/demos/rig-os-agency-demo.gif) |
+
+</details>
+
+<details>
+<summary>Engineering methods and role fit</summary>
 
 ## Which requirement each system answers
 
@@ -193,6 +210,8 @@ Cross-checked against the requirement language in 108 live Head-of-AI, VP-AI, Fo
 4. **7–9 minutes.** Inspect the linked receipt's state, date and commit SHA.
 5. **9–10 minutes.** Read the Boundaries line below and decide whether those boundaries matter for your role.
 
+</details>
+
 ## Recent receipts
 
 <!-- recent_receipts starts -->
@@ -208,6 +227,9 @@ Steward score. **56 of 100 checks green**, 39 red, 5 not measured. Measured `202
 | [jev-route](https://github.com/mrodgersjs-web/jev-route) | no release | [success](https://github.com/mrodgersjs-web/jev-route/actions/runs/40990218966) · `2026-10-30` · `394239f` |
 <!-- recent_receipts ends -->
 
+
+<details>
+<summary>Tools and competencies</summary>
 
 ## Competencies
 
@@ -230,6 +252,8 @@ Steward score. **56 of 100 checks green**, 39 red, 5 not measured. Measured `202
 - **Full-Stack, APIs & Data:** Next.js, React, Vite, FastAPI, Flask, Node.js, Flutter, Supabase Edge Functions, REST APIs, webhooks, OAuth, Sign in with Apple ES256 JWT auth, idempotency, Workday HCM/HR AI integrations, PostgreSQL, pgvector, PostgREST RLS, SQL Server (SSIS), SQLite WAL, single-flight caching, Power BI, Tableau.
 - **Cloud, DevOps & Observability:** AWS, Google Cloud, Azure, OCI, Cloudflare, Vercel, Docker, Kubernetes, CI/CD, GitHub Actions, OpenTelemetry (OTel traces, logs, metrics), HMAC-SHA256 cryptographic ProofPackets, fail-closed release gates, TDD (159- and 252-test suites), Cursor, GitHub Copilot, v0, Microsoft 365 Copilot / Copilot Studio, Power Platform.
 - **Governance & Delivery:** HIPAA/PII compliance, AI governance frameworks, model-risk vendor vetting (data, security, bias), audit-exam control evidence, Lean Portfolio Management, Scrum/Agile, FMEA, Lean/Six Sigma Black Belt.
+
+</details>
 
 ## Credentials
 
