@@ -1,10 +1,10 @@
 # Senior Architect Scan-Mode Note: `unified-engines-repo`
 
 ## 1. Synthesis (Reader Priority — Rule 19)
-- **Primary Recommendation:** Upgrade pyproject.toml (`mcp>=1.2,<2` pin) and rigengines/mcp_server.py (FastMCP) to Strict MCP 2 (2026-07-28), and fix the hardcoded .mcp.json path pointing to unified-engines-media.
+- **Primary Recommendation:** Upgrade the MCP v1 dependency in pyproject.toml and the FastMCP server in rigengines/mcp_server.py to Strict MCP 2 (2026-07-28). Fix the hardcoded .mcp.json path pointing to unified-engines-media.
 - **MCP 2 (`2026-07-28`) Status:** `Legacy MCP v1 (upgrade needed)`
 - **Critical / High Findings:**
-  - **[High | Direct] MCP 2 Compliance — Pinned Legacy MCP v1:** pyproject.toml pins `mcp>=1.2,<2` and rigengines/mcp_server.py uses FastMCP v1 without 2026-07-28.
+  - **[High | Direct] MCP 2 Compliance — Pinned Legacy MCP v1:** At scan time, pyproject.toml required MCP 1.2 or later but below 2.0, and rigengines/mcp_server.py used FastMCP v1 without 2026-07-28.
 
 ## 2. Pass Level, Scope & Promotion Gate
 - **Pass Level:** `Scan Mode` (Rule 0 default)
@@ -40,7 +40,7 @@ flowchart LR
 
 ## 7. Findings (Debt, Separation of Concerns, Convention Drift, Flow Conflicts)
 - **[High | Direct] MCP 2 Compliance — Pinned Legacy MCP v1**
-  - *Evidence:* pyproject.toml pins `mcp>=1.2,<2` and rigengines/mcp_server.py uses FastMCP v1 without 2026-07-28.
+  - *Evidence:* At scan time, pyproject.toml required MCP 1.2 or later but below 2.0, and rigengines/mcp_server.py used FastMCP v1 without 2026-07-28.
   - *Impact & Proposed Smallest Safe Correction:* Blocks Strict MCP 2 fleet compliance; proposed: upgrade to Strict MCP 2 (2026-07-28).
 - **[Medium | Direct] Convention Drift — Stale .mcp.json Path & Backup HTML**
   - *Evidence:* .mcp.json points to `/Users/rig128gb/rig-builds/unified-engines-media/.venv/bin/python` instead of unified-engines-repo, and web/index.html.pre-theme-parity.bak remains.

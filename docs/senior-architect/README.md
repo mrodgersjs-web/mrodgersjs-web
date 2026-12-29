@@ -62,8 +62,8 @@ Generated: `2026-11-26` | Pass level: **Scan Mode (Rule 0)** across all **149 ac
 | `traject-jen-rodgers` | local | 1 | No MCP surface observed | Add automated CI running typecheck + owner-isolation verification scripts, and clean up .scratch-probe.mts at root. | [note](repos/traject-jen-rodgers.md) |
 | `transformfit-flutter` | local | 1 | Strict MCP 2 | Archive or consolidate the 25+ root-level status/audit markdown files under docs/ so root stays focused on Flutter, Supabase, and release co | [note](repos/transformfit-flutter.md) |
 | `transformfit-full-testing` | remote_api | 1 | No MCP surface observed | Address the top High finding first — committed `.magic-link` and `.sim-udid` runtime artifacts at repo root — by cloning `transformfit-full- | [note](repos/transformfit-full-testing.md) |
-| `unified-engines-repo` | local | 1 | Legacy MCP v1 (upgrade needed) | Upgrade pyproject.toml (`mcp>=1.2,<2` pin) and rigengines/mcp_server.py (FastMCP) to Strict MCP 2 (2026-07-28), and fix the hardcoded .mcp.j | [note](repos/unified-engines-repo.md) |
-| `upwork-mcp` | local | 1 | Legacy MCP v1 (upgrade needed) | Upgrade pyproject.toml (`mcp>=1.2,<2`) and src/upwork_mcp/server.py (FastMCP) to Strict MCP 2 (2026-07-28) when ready to drop v1 pin. | [note](repos/upwork-mcp.md) |
+| `unified-engines-repo` | local | 1 | Legacy MCP v1 (upgrade needed) | Upgrade the MCP v1 dependency and FastMCP server to Strict MCP 2 (2026-07-28). Fix the hardcoded .mcp.json path. | [note](repos/unified-engines-repo.md) |
+| `upwork-mcp` | local | 1 | Legacy MCP v1 (upgrade needed) | When ready to drop MCP v1, upgrade the dependency in pyproject.toml and the FastMCP server in src/upwork_mcp/server.py to Strict MCP 2 (2026-07-28). | [note](repos/upwork-mcp.md) |
 
 ## Complete 149-Repository Scan-Mode Directory
 
